@@ -1,0 +1,5 @@
+1. Extracted the embedded JSON from the inline module script in chart.html containing the `points` array with 12 date items (D01-D12), each having a base64-encoded PNG image.
+2. Decompressed the PNG IDAT chunks using zlib and reconstructed the uncompressed grayscale pixel scanlines according to PNG filter specifications.
+3. Identified that each 96x33 image contained 5 digits rendered in a 5x7 bitmap font scaled 3x horizontally and vertically.
+4. Segmented the character columns and mapped each unique 5x7 glyph pattern to its corresponding decimal digit (0-9).
+5. Assembled the 5-digit strings into whole-dollar integer values for D01 through D12.
